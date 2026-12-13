@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: sandnet-relay
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: SANDNET_PIN
+        value: sandnet
+      - key: SANDNET_APP_DIR
+        value: .
